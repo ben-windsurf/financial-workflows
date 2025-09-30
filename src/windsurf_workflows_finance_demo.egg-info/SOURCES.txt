@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/windsurf_workflows/__init__.py
+src/windsurf_workflows/cleaning.py
+src/windsurf_workflows/cli.py
+src/windsurf_workflows/config.py
+src/windsurf_workflows/eval.py
+src/windsurf_workflows/io.py
+src/windsurf_workflows/preprocess.py
+src/windsurf_workflows/reporting.py
+src/windsurf_workflows_finance_demo.egg-info/PKG-INFO
+src/windsurf_workflows_finance_demo.egg-info/SOURCES.txt
+src/windsurf_workflows_finance_demo.egg-info/dependency_links.txt
+src/windsurf_workflows_finance_demo.egg-info/entry_points.txt
+src/windsurf_workflows_finance_demo.egg-info/requires.txt
+src/windsurf_workflows_finance_demo.egg-info/top_level.txt
+tests/test_smoke.py

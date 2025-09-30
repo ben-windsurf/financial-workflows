@@ -1,0 +1,91 @@
+Metadata-Version: 2.4
+Name: windsurf-workflows-finance-demo
+Version: 0.1.0
+Summary: Demo project showcasing Windsurf Workflows for data cleaning/preprocessing and automated evaluation/reporting in a finance/markets context.
+Author-email: Windsurf Demo <demo@windsurf.com>
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: pandas>=2.2
+Requires-Dist: numpy>=1.26
+Requires-Dist: scikit-learn>=1.5
+Requires-Dist: matplotlib>=3.8
+Requires-Dist: typer>=0.12
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: jinja2>=3.1
+Requires-Dist: rich>=13.7
+
+# Windsurf Workflows – Finance Demo
+
+This project scaffolds two demo paths for **Windsurf Workflows** aimed at data scientists & ML engineers in a finance/markets setting:
+
+1. **Data cleaning & preprocessing automation**
+2. **Automated model evaluation & reporting**
+
+> ⚠️ In the *next turn*, we'll add the actual Windsurf **Workflows** (prompt chains/YAML). This repo already exposes CLI entry points and template hooks that those workflows will call.
+
+## Quickstart
+
+```bash
+# (Option A) Using uv/venv or your preferred virtualenv, then:
+pip install -e .
+
+# Verify CLI
+wswf --help
+```
+
+### Sample Data
+
+A synthetic, market-like dataset lives at `data/sample/market_quotes.csv`. It includes columns such as `symbol`, `date`, `close`, `open`, `high`, `low`, `volume`. You'll also see engineered features after preprocessing (e.g., **log returns**, **rolling volatility**, **momentum**).
+
+## CLI Overview
+
+The CLI (`wswf`) exposes the following commands (which your Workflows can orchestrate):
+
+- `ingest` – Load CSV/Parquet, validate columns.
+- `clean` – Impute/standardize types, normalize column names, dedupe, basic outlier handling.
+- `preprocess` – Finance-specific features (log returns, rolling stats, momentum, target construction for demo models).
+- `evaluate` – Train simple models (regression/classification) and compute metrics.
+- `report` – Render an HTML report with plots and key metrics.
+- `scaffold-workflow` – Generate ready-to-edit YAML/JSON workflow scaffolds (placeholders).
+- `pipe` – Run a simple ingest→clean→preprocess chain in one shot (no training).
+- `demo-eval` – Run a tiny end-to-end example using the synthetic data and output a report.
+
+Each command accepts `--input`, `--output`, and `--config` flags where applicable.
+
+## Project Structure
+
+```
+windsurf_workflows_finance_demo/
+├── pyproject.toml
+├── requirements.txt
+├── README.md
+├── data/
+│   └── sample/
+│       └── market_quotes.csv
+├── templates/
+│   └── report.html.j2
+├── workflows/
+│   ├── cleaning_workflow.yaml.example
+│   └── evaluation_workflow.yaml.example
+├── src/
+│   └── windsurf_workflows/
+│       ├── __init__.py
+│       ├── cli.py
+│       ├── config.py
+│       ├── io.py
+│       ├── cleaning.py
+│       ├── preprocess.py
+│       ├── eval.py
+│       └── reporting.py
+├── tests/
+│   └── test_smoke.py
+├── Dockerfile
+└── Makefile
+```
+
+## Notes for S&P Global Demo
+
+- Finance-centric features (e.g., **log returns**, **rolling volatility**, **momentum**, **VWAP**) are built-in.
+- Reports highlight **risk/return** diagnostics and **prediction performance** on short-horizon returns.
+- The design shows how Workflows can automate **repeatable SDLC steps** and produce **consistent artifacts** (cleaned datasets, features, and reports).
